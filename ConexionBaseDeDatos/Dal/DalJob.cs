@@ -75,7 +75,6 @@ namespace ConexionBaseDeDatos.Dal
             DbConnect.Close();
             return jobs;
         }
-
         public bool ModificarTrabajador(Job job)
         {
             bool modificado = false;
@@ -102,7 +101,6 @@ namespace ConexionBaseDeDatos.Dal
                             modificado = true;
                         }  
                     }
-                    DbConnect.Close();
                 
             }
             catch (Exception)
@@ -110,8 +108,37 @@ namespace ConexionBaseDeDatos.Dal
                 modificado = false;
             }
 
+            DbConnect.Close();
             return modificado;
         }
+        public bool EliminarTrabajador(Job job)
+        {
+            bool modificado = false;
+            DbConnect.Open();
+            try
+            {
+                string sql = @"
+                                DELETE FROM jobs
+                                WHERE job_id = @job_id";
+                using (SqlCommand cmd = new SqlCommand(sql, DbConnect.Dbconexion))
+                {
+                    cmd.Parameters.AddWithValue("@job_id", job.job_id);
 
+                    int rows = cmd.ExecuteNonQuery();
+
+                    if (rows > 0)
+                    {
+                        modificado = true;
+                    }
+                }
+
+            }
+            catch (Exception)
+            {
+                modificado = false;
+            }
+            DbConnect.Close();
+            return modificado;
+        }
     }
 }

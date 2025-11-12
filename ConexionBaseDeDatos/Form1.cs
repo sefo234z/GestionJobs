@@ -64,7 +64,6 @@ namespace ConexionBaseDeDatos
                 }
             }
         }
-
         public Job CrearNuevoTrabajador(int id,string title, string sMinSalary, string sMaxSalary)
         {
             decimal? minSalary = null;
@@ -90,12 +89,10 @@ namespace ConexionBaseDeDatos
             List<Job> jobsList = daljob.SelectJobs();
             lisJobs.DataSource = jobsList;
         }
-
         private void lisJobs_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (lisJobs.SelectedItem != null)
             {
-                // Recupera el objeto completo
                 Job jobSelected = (Job)lisJobs.SelectedItem;
 
                 txtIdJob.Text = jobSelected.job_id.ToString();
@@ -105,7 +102,6 @@ namespace ConexionBaseDeDatos
 
             }
         }
-
         private void butModificar_Click(object sender, EventArgs e)
         {
             string sId = txtIdJob.Text.ToString();
@@ -133,6 +129,38 @@ namespace ConexionBaseDeDatos
                     MessageBox.Show("No se ha podido modificar " + title +
                         " en la base de datos", "Validación",
                         MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            }
+        }
+        private void butDelete_Click(object sender, EventArgs e)
+        {
+            if (lisJobs.SelectedItem != null)
+            {
+                Job jobSelected = (Job)lisJobs.SelectedItem;
+
+                DialogResult respuesta = MessageBox.Show("¿Estás seguro de que deseas eliminar a "+jobSelected.ToString()+" ?",
+                                                         "Confirmar acción",
+                                                         MessageBoxButtons.YesNo,
+                                                         MessageBoxIcon.Question
+                                                         );
+                if (respuesta == DialogResult.Yes)
+                {
+                    bool funciona = daljob.EliminarTrabajador(jobSelected);
+
+                    if (funciona)
+                    {
+                        MessageBox.Show("HA SIDO ELIMINADO CORRECTAMENTE");
+                    }
+                    else
+                    {
+                        MessageBox.Show("No se ha podido eliminar " + jobSelected.job_title +
+                            " en la base de datos", "Validación",
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("Operación cancelada por el usuario.");
                 }
             }
         }

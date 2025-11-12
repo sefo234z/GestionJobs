@@ -45,6 +45,7 @@
             this.labJobId = new System.Windows.Forms.Label();
             this.txtIdJob = new System.Windows.Forms.TextBox();
             this.butModificar = new System.Windows.Forms.Button();
+            this.butDelete = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.numMinSalary)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numMaxSalary)).BeginInit();
             this.SuspendLayout();
@@ -181,11 +182,11 @@
             // 
             // butSelect
             // 
-            this.butSelect.Location = new System.Drawing.Point(626, 336);
+            this.butSelect.Location = new System.Drawing.Point(502, 350);
             this.butSelect.Name = "butSelect";
             this.butSelect.Size = new System.Drawing.Size(94, 50);
             this.butSelect.TabIndex = 16;
-            this.butSelect.Text = "Select";
+            this.butSelect.Text = "Refrescar";
             this.butSelect.UseVisualStyleBackColor = true;
             this.butSelect.Click += new System.EventHandler(this.butSelect_Click_1);
             // 
@@ -217,11 +218,22 @@
             this.butModificar.UseVisualStyleBackColor = true;
             this.butModificar.Click += new System.EventHandler(this.butModificar_Click);
             // 
+            // butDelete
+            // 
+            this.butDelete.Location = new System.Drawing.Point(709, 350);
+            this.butDelete.Name = "butDelete";
+            this.butDelete.Size = new System.Drawing.Size(110, 53);
+            this.butDelete.TabIndex = 20;
+            this.butDelete.Text = "Eliminar";
+            this.butDelete.UseVisualStyleBackColor = true;
+            this.butDelete.Click += new System.EventHandler(this.butDelete_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(919, 438);
+            this.Controls.Add(this.butDelete);
             this.Controls.Add(this.butModificar);
             this.Controls.Add(this.txtIdJob);
             this.Controls.Add(this.labJobId);
@@ -241,7 +253,7 @@
             this.Controls.Add(this.butConectar);
             this.Name = "Form1";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Form1";
+            this.Text = "GESTION JOBS";
             ((System.ComponentModel.ISupportInitialize)(this.numMinSalary)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numMaxSalary)).EndInit();
             this.ResumeLayout(false);
@@ -268,6 +280,7 @@
         private System.Windows.Forms.Label labJobId;
         private System.Windows.Forms.TextBox txtIdJob;
         private System.Windows.Forms.Button butModificar;
+        private System.Windows.Forms.Button butDelete;
     }
 }
 
