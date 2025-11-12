@@ -15,9 +15,7 @@ namespace ConexionBaseDeDatos
     public partial class Form1 : Form
     {
         DalJob daljob = new DalJob();
-        List<jobs> jobsList; // Declarar a nivel de clase
-
-
+        List<jobs> jobsList; 
         public Form1()
         {
             InitializeComponent();
@@ -80,7 +78,7 @@ namespace ConexionBaseDeDatos
         private void butSelect_Click_1(object sender, EventArgs e)
         {
 
-         jobsList = daljob.SelectJobs(); // Guardar la lista en variable de clase
+         jobsList = daljob.SelectJobs();
             lisJobs.Items.Clear();
 
             foreach (var job in jobsList)

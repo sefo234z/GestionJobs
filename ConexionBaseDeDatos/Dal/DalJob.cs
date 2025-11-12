@@ -24,20 +24,15 @@ namespace ConexionBaseDeDatos.Dal
                 return false;
             }
         }
-
         public List<jobs> SelectJobs()
         {
             EmployeesDataContext dc = new EmployeesDataContext();
             List <jobs> jobsList = (from job in dc.jobs
-                                             select job).ToList();
-
-
+                                    select job).ToList();
             return jobsList;
         }
         public bool ModificarTrabajador(jobs jobModificar)
         {
-            bool modificado = false;
-            
             try
             {
                 EmployeesDataContext dc = new EmployeesDataContext();
@@ -50,19 +45,15 @@ namespace ConexionBaseDeDatos.Dal
                 j.min_salary = jobModificar.min_salary;
                 j.max_salary = jobModificar.max_salary;
                 dc.SubmitChanges();
-                modificado = true; 
+               return true; 
             }
             catch (Exception)
             {
-                modificado = false;
+                return false;
             }
-
-            return modificado;
         }
         public bool EliminarTrabajador(jobs jobEliminar)
-        {
-            bool modificado = false;
-            
+        {            
             try
             {
                 EmployeesDataContext dc = new EmployeesDataContext();
@@ -72,13 +63,12 @@ namespace ConexionBaseDeDatos.Dal
                           select job).FirstOrDefault();
                 dc.jobs.DeleteOnSubmit(jobEliminado);
                 dc.SubmitChanges();
-                modificado = true;        
+                return true;        
             }
             catch (Exception)
             {
-                modificado = false;
+                return false;
             }
-            return modificado;
         }
         public bool InsertarNuevoTrabajob(jobs job)
         {
@@ -90,7 +80,7 @@ namespace ConexionBaseDeDatos.Dal
                 dc.SubmitChanges();
                 return true;   
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return false;
             }
