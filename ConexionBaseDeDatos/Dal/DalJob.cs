@@ -4,6 +4,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace ConexionBaseDeDatos.Dal
 {
@@ -74,5 +75,43 @@ namespace ConexionBaseDeDatos.Dal
             DbConnect.Close();
             return jobs;
         }
+
+        public bool ModificarTrabajador(Job job)
+        {
+            bool modificado = false;
+            DbConnect.Open();
+            try
+            {
+                string sql = @"
+                                UPDATE jobs
+                                    SET job_title = @job_title,
+                                        min_salary = @min_salary,
+                                        max_salary = @max_salary
+                                 WHERE job_id = @job_id";
+                using (SqlCommand cmd = new SqlCommand(sql, DbConnect.Dbconexion))
+                {
+                        cmd.Parameters.AddWithValue("@job_id", job.job_id);
+                        cmd.Parameters.AddWithValue("@job_title", job.job_title);
+                        cmd.Parameters.AddWithValue("@min_salary", (object)job.min_salary ?? DBNull.Value);
+                        cmd.Parameters.AddWithValue("@max_salary", (object)job.max_salary ?? DBNull.Value);
+
+                        int rows = cmd.ExecuteNonQuery();
+
+                        if (rows > 0)
+                        {
+                            modificado = true;
+                        }  
+                    }
+                    DbConnect.Close();
+                
+            }
+            catch (Exception)
+            {
+                modificado = false;
+            }
+
+            return modificado;
+        }
+
     }
 }

@@ -37,6 +37,7 @@ namespace ConexionBaseDeDatos
         }
         private void butInsertFormulario_Click(object sender, EventArgs e)
         {
+            int id = 0;
             string title = txtTitle.Text;
             string sMinSalary = numMinSalary.Text;
             string sMaxSalary = numMaxSalary.Text;
@@ -48,7 +49,7 @@ namespace ConexionBaseDeDatos
             }
             else
             {
-                Job job = CrearNuevoTrabajador(title, sMinSalary, sMaxSalary);
+                Job job = CrearNuevoTrabajador(id, title, sMinSalary, sMaxSalary);
                 bool funciona = daljob.InsertarNuevoTrabajo(job);
 
                 if (funciona)
@@ -64,7 +65,7 @@ namespace ConexionBaseDeDatos
             }
         }
 
-        public Job CrearNuevoTrabajador(string title, string sMinSalary, string sMaxSalary)
+        public Job CrearNuevoTrabajador(int id,string title, string sMinSalary, string sMaxSalary)
         {
             decimal? minSalary = null;
             decimal? maxSalary = null;
@@ -81,7 +82,7 @@ namespace ConexionBaseDeDatos
                 maxSalary = Convert.ToDecimal(numMaxSalary.Text);
             }
 
-            Job job = new Job(title, minSalary, maxSalary);
+            Job job = new Job(id,title, minSalary, maxSalary);
             return job;
         }
         private void butSelect_Click_1(object sender, EventArgs e)
@@ -90,6 +91,51 @@ namespace ConexionBaseDeDatos
             lisJobs.DataSource = jobsList;
         }
 
-        
+        private void lisJobs_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (lisJobs.SelectedItem != null)
+            {
+                // Recupera el objeto completo
+                Job jobSelected = (Job)lisJobs.SelectedItem;
+
+                txtIdJob.Text = jobSelected.job_id.ToString();
+                txtTitle.Text = jobSelected.job_title;
+                numMaxSalary.Text = jobSelected.max_salary.ToString();
+                numMinSalary.Text = jobSelected.min_salary.ToString();
+
+            }
+        }
+
+        private void butModificar_Click(object sender, EventArgs e)
+        {
+            string sId = txtIdJob.Text.ToString();
+            int id = Convert.ToInt32(txtIdJob.Text);
+            string title = txtTitle.Text;
+            string sMinSalary = numMinSalary.Text;
+            string sMaxSalary = numMaxSalary.Text;
+
+            if (string.IsNullOrWhiteSpace(title))
+            {
+                MessageBox.Show("Por favor, ingrese un nombre.", "Validación",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            else
+            {
+                Job job = CrearNuevoTrabajador(id, title, sMinSalary, sMaxSalary);
+                bool funciona = daljob.ModificarTrabajador(job);
+
+                if (funciona)
+                {
+                    MessageBox.Show("MODIFICACION COMPLETADA");
+                }
+                else
+                {
+                    MessageBox.Show("No se ha podido modificar " + title +
+                        " en la base de datos", "Validación",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            }
+        }
     }
+    
 }
