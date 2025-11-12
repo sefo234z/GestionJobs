@@ -22,20 +22,6 @@ namespace ConexionBaseDeDatos
         {
             InitializeComponent();
         }
-
-        private void butConectar_Click(object sender, EventArgs e)
-        {
-           //dbconnect.Open();
-            //labConnect.BackColor = Color.Green;
-            //labConnect.Text = "CONECTADO";
-        }
-        private void butDesconectar_Click(object sender, EventArgs e)
-        {
-            //dbconnect.Close();
-            //labConnect.BackColor = Color.Red;
-            //labConnect.Text = "DESCONECTADO";
-          
-        }
         private void butInsertFormulario_Click(object sender, EventArgs e)
         {
             int id = 0;
