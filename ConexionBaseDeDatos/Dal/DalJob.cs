@@ -13,9 +13,7 @@ namespace ConexionBaseDeDatos.Dal
 
         public bool InsertarNuevoTrabajo(Job job)
         {
-            bool insertar;
             DbConnect.Open();
-
             try
             {
                 string sql = @"
@@ -29,16 +27,15 @@ namespace ConexionBaseDeDatos.Dal
                     cmd.Parameters.AddWithValue("@max_salary", (object)job.max_salary ?? DBNull.Value);
 
                     cmd.ExecuteNonQuery();
-                    insertar = true;
+                    DbConnect.Close();
+                    return true;
                 }
             }
             catch (Exception)
             {
-                insertar = false;
+                DbConnect.Close();
+                return false;
             }
-
-            DbConnect.Close();
-            return insertar;
         }
 
         public List<Job> SelectJobs()
@@ -74,7 +71,6 @@ namespace ConexionBaseDeDatos.Dal
                     jobs.Add(job);
                 }
             }
-
             DbConnect.Close();
             return jobs;
         }

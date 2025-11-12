@@ -27,7 +27,7 @@ namespace ConexionBaseDeDatos.Dal
             {
                 Dbconexion.Open();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
             }
         }
@@ -38,7 +38,7 @@ namespace ConexionBaseDeDatos.Dal
             {
                 Dbconexion.Close();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
             }
         }
