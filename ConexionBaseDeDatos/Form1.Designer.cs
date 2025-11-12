@@ -28,9 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.butConectar = new System.Windows.Forms.Button();
-            this.butDesconectar = new System.Windows.Forms.Button();
-            this.labConnect = new System.Windows.Forms.Label();
             this.butInsertFormulario = new System.Windows.Forms.Button();
             this.labFormulario = new System.Windows.Forms.Label();
             this.labJobTitle = new System.Windows.Forms.Label();
@@ -50,41 +47,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.numMaxSalary)).BeginInit();
             this.SuspendLayout();
             // 
-            // butConectar
-            // 
-            this.butConectar.Location = new System.Drawing.Point(59, 80);
-            this.butConectar.Name = "butConectar";
-            this.butConectar.Size = new System.Drawing.Size(145, 40);
-            this.butConectar.TabIndex = 0;
-            this.butConectar.Text = "Conectar";
-            this.butConectar.UseVisualStyleBackColor = true;
-            this.butConectar.Click += new System.EventHandler(this.butConectar_Click);
-            // 
-            // butDesconectar
-            // 
-            this.butDesconectar.Location = new System.Drawing.Point(297, 80);
-            this.butDesconectar.Name = "butDesconectar";
-            this.butDesconectar.Size = new System.Drawing.Size(143, 40);
-            this.butDesconectar.TabIndex = 1;
-            this.butDesconectar.Text = "Desconectar";
-            this.butDesconectar.UseVisualStyleBackColor = true;
-            this.butDesconectar.Click += new System.EventHandler(this.butDesconectar_Click);
-            // 
-            // labConnect
-            // 
-            this.labConnect.BackColor = System.Drawing.Color.Red;
-            this.labConnect.Font = new System.Drawing.Font("Microsoft Sans Serif", 22.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labConnect.Location = new System.Drawing.Point(52, 19);
-            this.labConnect.Name = "labConnect";
-            this.labConnect.Size = new System.Drawing.Size(414, 45);
-            this.labConnect.TabIndex = 2;
-            this.labConnect.Text = "CLOSED";
-            this.labConnect.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
             // butInsertFormulario
             // 
-            this.butInsertFormulario.Enabled = false;
-            this.butInsertFormulario.Location = new System.Drawing.Point(37, 347);
+            this.butInsertFormulario.Location = new System.Drawing.Point(38, 284);
             this.butInsertFormulario.Name = "butInsertFormulario";
             this.butInsertFormulario.Size = new System.Drawing.Size(131, 51);
             this.butInsertFormulario.TabIndex = 4;
@@ -96,7 +61,7 @@
             // 
             this.labFormulario.AutoSize = true;
             this.labFormulario.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labFormulario.Location = new System.Drawing.Point(12, 135);
+            this.labFormulario.Location = new System.Drawing.Point(22, 34);
             this.labFormulario.Name = "labFormulario";
             this.labFormulario.Size = new System.Drawing.Size(454, 29);
             this.labFormulario.TabIndex = 5;
@@ -105,7 +70,7 @@
             // labJobTitle
             // 
             this.labJobTitle.AutoSize = true;
-            this.labJobTitle.Location = new System.Drawing.Point(56, 202);
+            this.labJobTitle.Location = new System.Drawing.Point(56, 138);
             this.labJobTitle.Name = "labJobTitle";
             this.labJobTitle.Size = new System.Drawing.Size(33, 16);
             this.labJobTitle.TabIndex = 6;
@@ -114,7 +79,7 @@
             // labMinSalary
             // 
             this.labMinSalary.AutoSize = true;
-            this.labMinSalary.Location = new System.Drawing.Point(56, 236);
+            this.labMinSalary.Location = new System.Drawing.Point(56, 173);
             this.labMinSalary.Name = "labMinSalary";
             this.labMinSalary.Size = new System.Drawing.Size(73, 16);
             this.labMinSalary.TabIndex = 7;
@@ -123,7 +88,7 @@
             // labMaxSalary
             // 
             this.labMaxSalary.AutoSize = true;
-            this.labMaxSalary.Location = new System.Drawing.Point(56, 284);
+            this.labMaxSalary.Location = new System.Drawing.Point(56, 222);
             this.labMaxSalary.Name = "labMaxSalary";
             this.labMaxSalary.Size = new System.Drawing.Size(77, 16);
             this.labMaxSalary.TabIndex = 8;
@@ -131,14 +96,14 @@
             // 
             // txtTitle
             // 
-            this.txtTitle.Location = new System.Drawing.Point(168, 202);
+            this.txtTitle.Location = new System.Drawing.Point(168, 132);
             this.txtTitle.Name = "txtTitle";
             this.txtTitle.Size = new System.Drawing.Size(152, 22);
             this.txtTitle.TabIndex = 9;
             // 
             // numMinSalary
             // 
-            this.numMinSalary.Location = new System.Drawing.Point(168, 250);
+            this.numMinSalary.Location = new System.Drawing.Point(168, 173);
             this.numMinSalary.Maximum = new decimal(new int[] {
             10000000,
             0,
@@ -150,7 +115,7 @@
             // 
             // numMaxSalary
             // 
-            this.numMaxSalary.Location = new System.Drawing.Point(168, 292);
+            this.numMaxSalary.Location = new System.Drawing.Point(168, 222);
             this.numMaxSalary.Maximum = new decimal(new int[] {
             -727379968,
             232,
@@ -164,7 +129,7 @@
             // 
             this.labJob.AutoSize = true;
             this.labJob.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labJob.Location = new System.Drawing.Point(515, 135);
+            this.labJob.Location = new System.Drawing.Point(524, 34);
             this.labJob.Name = "labJob";
             this.labJob.Size = new System.Drawing.Size(295, 29);
             this.labJob.TabIndex = 14;
@@ -174,7 +139,7 @@
             // 
             this.lisJobs.FormattingEnabled = true;
             this.lisJobs.ItemHeight = 16;
-            this.lisJobs.Location = new System.Drawing.Point(473, 182);
+            this.lisJobs.Location = new System.Drawing.Point(484, 106);
             this.lisJobs.Name = "lisJobs";
             this.lisJobs.Size = new System.Drawing.Size(411, 132);
             this.lisJobs.TabIndex = 15;
@@ -182,7 +147,7 @@
             // 
             // butSelect
             // 
-            this.butSelect.Location = new System.Drawing.Point(502, 350);
+            this.butSelect.Location = new System.Drawing.Point(518, 283);
             this.butSelect.Name = "butSelect";
             this.butSelect.Size = new System.Drawing.Size(94, 50);
             this.butSelect.TabIndex = 16;
@@ -193,7 +158,7 @@
             // labJobId
             // 
             this.labJobId.AutoSize = true;
-            this.labJobId.Location = new System.Drawing.Point(56, 170);
+            this.labJobId.Location = new System.Drawing.Point(56, 89);
             this.labJobId.Name = "labJobId";
             this.labJobId.Size = new System.Drawing.Size(46, 16);
             this.labJobId.TabIndex = 17;
@@ -201,7 +166,7 @@
             // 
             // txtIdJob
             // 
-            this.txtIdJob.Location = new System.Drawing.Point(168, 170);
+            this.txtIdJob.Location = new System.Drawing.Point(168, 83);
             this.txtIdJob.Name = "txtIdJob";
             this.txtIdJob.ReadOnly = true;
             this.txtIdJob.Size = new System.Drawing.Size(152, 22);
@@ -210,7 +175,7 @@
             // 
             // butModificar
             // 
-            this.butModificar.Location = new System.Drawing.Point(248, 347);
+            this.butModificar.Location = new System.Drawing.Point(251, 282);
             this.butModificar.Name = "butModificar";
             this.butModificar.Size = new System.Drawing.Size(131, 53);
             this.butModificar.TabIndex = 19;
@@ -220,7 +185,7 @@
             // 
             // butDelete
             // 
-            this.butDelete.Location = new System.Drawing.Point(709, 350);
+            this.butDelete.Location = new System.Drawing.Point(737, 282);
             this.butDelete.Name = "butDelete";
             this.butDelete.Size = new System.Drawing.Size(110, 53);
             this.butDelete.TabIndex = 20;
@@ -232,7 +197,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(919, 438);
+            this.ClientSize = new System.Drawing.Size(919, 449);
             this.Controls.Add(this.butDelete);
             this.Controls.Add(this.butModificar);
             this.Controls.Add(this.txtIdJob);
@@ -248,9 +213,6 @@
             this.Controls.Add(this.labJobTitle);
             this.Controls.Add(this.labFormulario);
             this.Controls.Add(this.butInsertFormulario);
-            this.Controls.Add(this.labConnect);
-            this.Controls.Add(this.butDesconectar);
-            this.Controls.Add(this.butConectar);
             this.Name = "Form1";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "GESTION JOBS";
@@ -262,10 +224,6 @@
         }
 
         #endregion
-
-        private System.Windows.Forms.Button butConectar;
-        private System.Windows.Forms.Button butDesconectar;
-        private System.Windows.Forms.Label labConnect;
         private System.Windows.Forms.Button butInsertFormulario;
         private System.Windows.Forms.Label labFormulario;
         private System.Windows.Forms.Label labJobTitle;

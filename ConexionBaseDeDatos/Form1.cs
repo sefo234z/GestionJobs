@@ -14,8 +14,9 @@ namespace ConexionBaseDeDatos
 {
     public partial class Form1 : Form
     {
-        DbConnect dbconnect = new DbConnect();
         DalJob daljob = new DalJob();
+        List<jobs> jobsList; // Declarar a nivel de clase
+
 
         public Form1()
         {
@@ -24,15 +25,15 @@ namespace ConexionBaseDeDatos
 
         private void butConectar_Click(object sender, EventArgs e)
         {
-           dbconnect.Open();
-            labConnect.BackColor = Color.Green;
-            labConnect.Text = "CONECTADO";
+           //dbconnect.Open();
+            //labConnect.BackColor = Color.Green;
+            //labConnect.Text = "CONECTADO";
         }
         private void butDesconectar_Click(object sender, EventArgs e)
         {
-            dbconnect.Close();
-            labConnect.BackColor = Color.Red;
-            labConnect.Text = "DESCONECTADO";
+            //dbconnect.Close();
+            //labConnect.BackColor = Color.Red;
+            //labConnect.Text = "DESCONECTADO";
           
         }
         private void butInsertFormulario_Click(object sender, EventArgs e)
@@ -49,7 +50,8 @@ namespace ConexionBaseDeDatos
             }
             else
             {
-                Job job = CrearNuevoTrabajador(id, title, sMinSalary, sMaxSalary);
+
+                jobs job = CrearNuevoTrabajador(id, title, sMinSalary, sMaxSalary);
                 bool funciona = daljob.InsertarNuevoTrabajo(job);
 
                 if (funciona)
@@ -64,7 +66,7 @@ namespace ConexionBaseDeDatos
                 }
             }
         }
-        public Job CrearNuevoTrabajador(int id,string title, string sMinSalary, string sMaxSalary)
+        public jobs CrearNuevoTrabajador(int id,string title, string sMinSalary, string sMaxSalary)
         {
             decimal? minSalary = null;
             decimal? maxSalary = null;
@@ -81,30 +83,40 @@ namespace ConexionBaseDeDatos
                 maxSalary = Convert.ToDecimal(numMaxSalary.Text);
             }
 
-            Job job = new Job(id,title, minSalary, maxSalary);
-            return job;
+            jobs nuevoJob = new jobs
+            {
+                job_id = id,
+                job_title = title,
+                min_salary = minSalary,
+                max_salary = maxSalary
+            }; return nuevoJob;
         }
         private void butSelect_Click_1(object sender, EventArgs e)
         {
-            List<Job> jobsList = daljob.SelectJobs();
-            lisJobs.DataSource = jobsList;
+
+         jobsList = daljob.SelectJobs(); // Guardar la lista en variable de clase
+            lisJobs.Items.Clear();
+
+            foreach (var job in jobsList)
+            {
+                string addList = $"{job.job_id} - {job.job_title} (${job.min_salary} - ${job.max_salary})";
+                lisJobs.Items.Add(addList);
+            }
         }
         private void lisJobs_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (lisJobs.SelectedItem != null)
+            if (lisJobs.SelectedIndex >= 0 && jobsList != null)
             {
-                Job jobSelected = (Job)lisJobs.SelectedItem;
+                jobs jobSelected = jobsList[lisJobs.SelectedIndex];
 
                 txtIdJob.Text = jobSelected.job_id.ToString();
                 txtTitle.Text = jobSelected.job_title;
-                numMaxSalary.Text = jobSelected.max_salary.ToString();
-                numMinSalary.Text = jobSelected.min_salary.ToString();
-
+                numMaxSalary.Text = jobSelected.max_salary.ToString() ?? "";
+                numMinSalary.Text = jobSelected.min_salary.ToString() ?? "";
             }
         }
         private void butModificar_Click(object sender, EventArgs e)
         {
-            string sId = txtIdJob.Text.ToString();
             int id = Convert.ToInt32(txtIdJob.Text);
             string title = txtTitle.Text;
             string sMinSalary = numMinSalary.Text;
@@ -117,28 +129,30 @@ namespace ConexionBaseDeDatos
             }
             else
             {
-                Job job = CrearNuevoTrabajador(id, title, sMinSalary, sMaxSalary);
+
+                jobs job = CrearNuevoTrabajador(id, title, sMinSalary, sMaxSalary);
                 bool funciona = daljob.ModificarTrabajador(job);
 
                 if (funciona)
                 {
-                    MessageBox.Show("MODIFICACION COMPLETADA");
+                    MessageBox.Show("MODIFICACIÓN COMPLETADA");
                 }
                 else
                 {
-                    MessageBox.Show("No se ha podido modificar " + title +
+                    MessageBox.Show("No se ha podido insertar " + title +
                         " en la base de datos", "Validación",
                         MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
             }
+ 
         }
         private void butDelete_Click(object sender, EventArgs e)
         {
             if (lisJobs.SelectedItem != null)
             {
-                Job jobSelected = (Job)lisJobs.SelectedItem;
+                jobs jobSelected = jobsList[lisJobs.SelectedIndex];
 
-                DialogResult respuesta = MessageBox.Show("¿Estás seguro de que deseas eliminar a "+jobSelected.ToString()+" ?",
+                DialogResult respuesta = MessageBox.Show("¿Estás seguro de que deseas eliminar a "+ jobSelected.job_title + " ?",
                                                          "Confirmar acción",
                                                          MessageBoxButtons.YesNo,
                                                          MessageBoxIcon.Question
@@ -150,6 +164,10 @@ namespace ConexionBaseDeDatos
                     if (funciona)
                     {
                         MessageBox.Show("HA SIDO ELIMINADO CORRECTAMENTE");
+                        txtIdJob.Clear();
+                        txtTitle.Clear();
+                        numMinSalary.Value = 0;
+                        numMaxSalary.Value = 0;
                     }
                     else
                     {
